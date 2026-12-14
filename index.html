@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Instagram Clone</title>
+<meta name="claude:search" content="A responsive Instagram-style social feed. Browse stories, like posts with a tap or double-tap, save posts, add comments and follow suggested accounts. Sidebar on desktop, bottom tab bar on phones. Works in light and dark mode.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- Desktop sidebar -->
+  <nav class="sidebar" aria-label="Main">
+    <div class="logo">Instagram</div>
+    <button class="nav-item active"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg><span>Home</span></button>
+    <button class="nav-item"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg><span>Search</span></button>
+    <button class="nav-item"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg><span>Explore</span></button>
+    <button class="nav-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8l6 4-6 4z"/></svg><span>Reels</span></button>
+    <button class="nav-item"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.5 7.2L3 21l1.8-6.5A8 8 0 1121 12z"/></svg><span>Messages</span></button>
+    <button class="nav-item"><svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 9c0 6-8 11-8 11z"/></svg><span>Notifications</span></button>
+    <button class="nav-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg><span>Create</span></button>
+    <button class="nav-item"><div class="avatar-sm"></div><span>Profile</span></button>
+    <button class="nav-item nav-more" id="themeBtn"><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Switch theme</span></button>
+  </nav>
+
+  <main class="main">
+    <div class="feed">
+      <header class="topbar">
+        <div class="logo">Instagram</div>
+        <div>
+          <button aria-label="Notifications"><svg viewBox="0 0 24 24"><path d="M12 20s-8-5-8-11a4.5 4.5 0 018-2.8A4.5 4.5 0 0120 9c0 6-8 11-8 11z"/></svg></button>
+          <button aria-label="Messages"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.5 7.2L3 21l1.8-6.5A8 8 0 1121 12z"/></svg></button>
+        </div>
+      </header>
+      <div class="stories" id="stories"></div>
+      <div id="posts"></div>
+    </div>
+  </main>
+
+  <!-- Right column (desktop only) -->
+  <aside class="right">
+    <div class="me"><div class="pic" style="width:44px;height:44px;background:linear-gradient(135deg,#6a5cff,#12104a)"></div>
+      <div style="flex:1"><div class="name">upvox_</div><div class="sub">Upvox</div></div><button class="link">Switch</button></div>
+    <div class="row"><h4>Suggestions for you</h4><button class="link" style="color:var(--text)">See All</button></div>
+    <div id="suggest"></div>
+    <p class="foot">About · Help · Press · API · Jobs · Privacy · Terms · Locations · Language<br><br>© 2026 Instagram clone — practice project</p>
+  </aside>
+</div>
+
+<!-- Mobile bottom tabs -->
+<nav class="bottombar" aria-label="Tabs">
+  <button class="active" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v10h-6v-6H9v6H3z"/></svg></button>
+  <button aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></button>
+  <button aria-label="Create"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg></button>
+  <button aria-label="Reels"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8l6 4-6 4z"/></svg></button>
+  <button aria-label="Profile"><div class="avatar-sm"></div></button>
+</nav>
+
+<!-- Story viewer -->
+<div class="viewer" id="viewer"><button class="close" id="closeStory" aria-label="Close story">×</button>
+  <div class="card" id="storyCard"><div class="bar"><i id="storyBar"></i></div><div class="who" id="storyWho"></div><span id="storyEmoji"></span></div></div>
+
+<script src="script.js" defer></script>
+</body>
+</html>
